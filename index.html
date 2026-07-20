@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yaswanth Chlliboina — Electrical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f9f8f6;--bg2:#f2f0ec;--surface:#ffffff;--surface2:#f5f4f1;
+  --ink:#111118;--ink2:#3a3a46;--muted:#7a7a8a;--rule:#e4e3de;
+  --accent:#1b3a6b;--accent2:#2d5fa8;--accent-light:#e8edf7;--r:8px;--r2:12px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:99px}
+
+/* OPEN TO WORK BANNER */
+.otw-banner{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:7000;display:flex;align-items:center;gap:.55rem;padding:.55rem 1.2rem;background:#0a5c36;color:#d1fae5;font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.05em;border-radius:99px;box-shadow:0 4px 24px rgba(10,92,54,.35);white-space:nowrap;animation:otw-in .6s ease 2s both}
+@keyframes otw-in{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.otw-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+
+/* RESUME BUTTON */
+.btn-resume{background:#fff;color:var(--accent);border:2px solid var(--accent);font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;padding:.6rem 1.4rem;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;transition:background .18s,transform .18s,box-shadow .18s;letter-spacing:.04em}
+.btn-resume:hover{background:var(--accent);color:#fff;transform:translateY(-2px);box-shadow:0 6px 20px rgba(27,58,107,.25)}
+
+/* CONTACT FORM */
+.contact-form{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r2);padding:2rem;margin-top:2.5rem}
+.form-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--ink);margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group.full{grid-column:1/-1}
+.form-label{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.form-input,.form-textarea{background:var(--surface2);border:1px solid var(--rule);border-radius:6px;padding:.65rem .9rem;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--ink);transition:border-color .2s,box-shadow .2s;outline:none;resize:vertical}
+.form-input:focus,.form-textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(45,95,168,.12)}
+.form-textarea{min-height:120px}
+.form-submit{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;padding:.7rem 1.8rem;border-radius:6px;background:var(--accent);color:#fff;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:background .18s,transform .18s,box-shadow .18s;letter-spacing:.04em}
+.form-submit:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(27,58,107,.25)}
+.form-status{font-size:.85rem;padding:.6rem .9rem;border-radius:6px;margin-top:.8rem;display:none}
+.form-status.success{display:block;background:#e6f5ee;color:#0a5c36;border:1px solid rgba(10,92,54,.2)}
+.form-status.error{display:block;background:#fce8e8;color:#7a0000;border:1px solid rgba(122,0,0,.2)}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;transition:opacity .7s ease,visibility .7s ease}
+#loader.gone{opacity:0;visibility:hidden}
+.ld-mono{font-family:'Syne',sans-serif;font-size:clamp(3rem,10vw,6rem);font-weight:800;letter-spacing:-.04em;color:var(--accent)}
+.ld-track{width:160px;height:2px;background:var(--rule);border-radius:99px;overflow:hidden}
+.ld-fill{height:100%;width:0;background:var(--accent);animation:ldfill 1.6s ease forwards}
+@keyframes ldfill{to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:8000;height:64px;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(249,248,246,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;letter-spacing:-.01em;color:var(--accent);text-decoration:none}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;position:relative;padding-bottom:3px;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:var(--ink);border-radius:99px;transition:.25s}
+
+/* SECTIONS */
+section{padding:100px 2rem}
+.container{max-width:1060px;margin:0 auto}
+.sec-label{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.9rem}
+.sec-label::before{content:'';display:inline-block;width:20px;height:1.5px;background:var(--accent2)}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin-bottom:.5rem}
+.sec-rule{width:40px;height:2px;background:var(--accent);border-radius:99px;margin:.8rem 0 1.8rem}
+.sec-desc{color:var(--muted);max-width:480px;font-size:.95rem;margin-bottom:2.5rem;line-height:1.7}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:100px;background:var(--bg);position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:52px 52px;opacity:.45;pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 300px;gap:4rem;align-items:center;width:100%;position:relative;z-index:1}
+.hero-eyebrow{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:1rem;display:inline-flex;align-items:center;gap:.6rem}
+.hero-eyebrow::before{content:'';display:inline-block;width:28px;height:1.5px;background:var(--accent2)}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,5.5vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;color:var(--ink);margin-bottom:.9rem}
+.hero-name em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:1.05rem;color:var(--ink2);max-width:480px;line-height:1.75;margin-bottom:2rem;font-weight:400}
+.hero-sub strong{color:var(--accent);font-weight:600}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;padding:.65rem 1.5rem;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;letter-spacing:.04em;cursor:pointer;border:none;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--accent);color:#fff;box-shadow:0 4px 16px rgba(27,58,107,.25)}
+.btn-solid:hover{background:var(--accent2);box-shadow:0 6px 24px rgba(27,58,107,.35)}
+.btn-ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn-ghost:hover{background:var(--accent-light)}
+
+/* STATS CARD */
+.stats-card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r2);padding:1.6rem;box-shadow:0 8px 32px rgba(0,0,0,.06);animation:cardFloat 7s ease-in-out infinite;position:relative;overflow:hidden}
+.stats-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.stats-label{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.stat-row{display:flex;flex-direction:column}
+.stat-item{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--rule);gap:1rem}
+.stat-item:last-child{border-bottom:none}
+.stat-k{font-size:.8rem;color:var(--muted)}
+.stat-v{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--accent);text-align:right}
+
+/* SKILLS — chips only, no bars */
+#skills{background:var(--bg2)}
+.skill-group-h{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.skills-section{margin-bottom:2rem}
+.chips-wrap{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font-size:.78rem;font-family:'Syne',sans-serif;font-weight:600;padding:.35rem .9rem;border-radius:6px;letter-spacing:.03em;background:var(--surface);color:var(--accent);border:1px solid rgba(27,58,107,.2);transition:background .2s,transform .15s,box-shadow .2s}
+.chip:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 3px 10px rgba(27,58,107,.1)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2.2rem}
+.timeline::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:1.5px;background:var(--rule);border-radius:99px}
+.tl-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-20px);transition:opacity .55s ease,transform .55s ease}
+.tl-item.visible{opacity:1;transform:translateX(0)}
+.tl-dot{position:absolute;left:-2.55rem;top:7px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);transition:background .25s}
+.tl-item:hover .tl-dot{background:var(--accent)}
+.tl-card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:1.4rem 1.6rem;transition:border-color .25s,box-shadow .25s,transform .25s}
+.tl-card:hover{border-color:rgba(27,58,107,.3);box-shadow:0 6px 24px rgba(27,58,107,.08);transform:translateX(3px)}
+.tl-meta{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.4rem;margin-bottom:.3rem}
+.tl-role{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--ink)}
+.tl-date{font-size:.7rem;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.05em;padding:.22rem .65rem;border-radius:4px;background:var(--accent-light);color:var(--accent);white-space:nowrap}
+.tl-company{font-size:.85rem;color:var(--accent2);font-weight:500;margin-bottom:.7rem}
+.tl-desc{font-size:.85rem;color:var(--ink2);line-height:1.7;list-style:none}
+.tl-desc li{padding:.15rem 0 .15rem 1rem;position:relative}
+.tl-desc li::before{content:'—';position:absolute;left:0;color:var(--muted);font-size:.75rem;top:.18rem}
+
+/* PROJECTS */
+#projects{background:var(--bg2)}
+.proj-section-label{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.2rem}
+
+/* PROJECT CARD — clickable for detail modal */
+.proj-card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r2);padding:1.8rem;position:relative;overflow:hidden;opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease,border-color .25s,box-shadow .25s;cursor:pointer}
+.proj-card.visible{opacity:1;transform:translateY(0)}
+.proj-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.proj-card:hover{border-color:rgba(27,58,107,.25);box-shadow:0 8px 32px rgba(27,58,107,.08);transform:translateY(-4px)}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+.proj-ico{font-size:1.8rem;display:block}
+.proj-gh-btn{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;font-family:'Syne',sans-serif;font-weight:700;padding:.28rem .7rem;border-radius:5px;background:var(--ink);color:#fff;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .15s;flex-shrink:0}
+.proj-gh-btn:hover{background:#000;transform:scale(1.05)}
+.proj-cat{display:inline-block;font-size:.6rem;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .6rem;border-radius:3px;margin-bottom:.6rem}
+.cat-embedded{background:#e8edf7;color:#1b3a6b;border:1px solid rgba(27,58,107,.2)}
+.cat-iot{background:#e6f5ee;color:#0a5c36;border:1px solid rgba(10,92,54,.2)}
+.cat-rtos{background:#f5e8f7;color:#5c0a70;border:1px solid rgba(92,10,112,.2)}
+.cat-web{background:#fff3e6;color:#7a3500;border:1px solid rgba(122,53,0,.2)}
+.cat-robotics{background:#fce8e8;color:#7a0000;border:1px solid rgba(122,0,0,.2)}
+.proj-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem;line-height:1.35;color:var(--ink)}
+.proj-short{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.ptag{font-size:.67rem;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.03em;padding:.2rem .6rem;border-radius:3px;background:var(--surface2);color:var(--muted);border:1px solid var(--rule)}
+.proj-hint{font-size:.7rem;color:var(--accent2);font-family:'Syne',sans-serif;font-weight:600;margin-top:.9rem;display:flex;align-items:center;gap:.3rem}
+
+/* PROJECT DETAIL MODAL */
+.modal-backdrop{position:fixed;inset:0;z-index:9500;background:rgba(10,12,20,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.modal-box{background:var(--surface);border-radius:16px;width:100%;max-width:720px;max-height:88vh;overflow-y:auto;position:relative;transform:translateY(24px) scale(.97);transition:transform .3s ease;box-shadow:0 24px 80px rgba(0,0,0,.2)}
+.modal-backdrop.open .modal-box{transform:translateY(0) scale(1)}
+.modal-top{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--rule);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;z-index:1;border-radius:16px 16px 0 0}
+.modal-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:var(--surface2);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0}
+.modal-close:hover{background:var(--rule)}
+.modal-body{padding:1.8rem 1.8rem 2rem}
+.modal-ico{font-size:2.5rem;margin-bottom:.8rem;display:block}
+.modal-cat{display:inline-block;font-size:.6rem;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:3px;margin-bottom:.8rem}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--ink);line-height:1.25;margin-bottom:1rem}
+.modal-section-h{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--rule)}
+.modal-desc{font-size:.9rem;color:var(--ink2);line-height:1.75;list-style:none}
+.modal-desc li{padding:.3rem 0 .3rem 1.1rem;position:relative;border-bottom:1px solid var(--bg2)}
+.modal-desc li:last-child{border-bottom:none}
+.modal-desc li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:.75rem;top:.35rem}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.modal-links{display:flex;gap:.8rem;margin-top:1.4rem;flex-wrap:wrap}
+.modal-gh-btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-family:'Syne',sans-serif;font-weight:700;padding:.55rem 1.3rem;border-radius:7px;background:var(--ink);color:#fff;text-decoration:none;transition:background .2s,transform .15s}
+.modal-gh-btn:hover{background:#000;transform:translateY(-1px)}
+.modal-arch{background:var(--bg2);border-radius:8px;padding:1rem 1.2rem;font-size:.82rem;color:var(--ink2);line-height:1.8;font-family:'DM Sans',monospace;white-space:pre-wrap;border:1px solid var(--rule);margin-top:.4rem}
+
+/* CIRCUIT DIAGRAM VIEWER */
+.circuit-wrap{margin-top:.4rem;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--bg2)}
+.circuit-toolbar{display:flex;align-items:center;justify-content:space-between;padding:.5rem .9rem;background:var(--surface2);border-bottom:1px solid var(--rule)}
+.circuit-title{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.circuit-actions{display:flex;gap:.5rem}
+.circuit-btn{font-size:.75rem;font-weight:600;font-family:'Syne',sans-serif;padding:.22rem .7rem;border-radius:5px;border:1px solid var(--rule);background:var(--surface);color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.circuit-btn:hover{background:var(--accent-light);color:var(--accent)}
+.circuit-svg-wrap{overflow:auto;max-height:320px;padding:.5rem;cursor:grab}
+.circuit-svg-wrap:active{cursor:grabbing}
+.circuit-svg-wrap svg{width:100%;height:auto;min-width:600px}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.edu-card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r2);padding:1.6rem;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease,border-color .25s,box-shadow .25s}
+.edu-card.visible{opacity:1;transform:translateY(0)}
+.edu-card:hover{border-color:rgba(27,58,107,.25);box-shadow:0 6px 20px rgba(27,58,107,.07);transform:translateY(-3px)}
+.edu-yr{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:.6rem}
+.edu-deg{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.3rem;line-height:1.35;color:var(--ink)}
+.edu-inst{font-size:.83rem;color:var(--accent2);font-weight:500;margin-bottom:.25rem}
+.edu-loc{font-size:.75rem;color:var(--muted)}
+.edu-score{display:inline-block;margin-top:.7rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;padding:.22rem .7rem;border-radius:4px;background:var(--accent-light);color:var(--accent);border:1px solid rgba(27,58,107,.2)}
+.lang-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+.lang-pill{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:6px;background:var(--surface);border:1px solid var(--rule);font-size:.83rem;font-weight:500;transition:border-color .2s,transform .2s}
+.lang-pill:hover{border-color:rgba(27,58,107,.3);transform:translateY(-1px)}
+.lang-flag{font-size:1.3rem}
+.lang-nm{font-family:'Syne',sans-serif;font-weight:600;font-size:.8rem;color:var(--ink)}
+.lang-lv{font-size:.7rem;color:var(--muted)}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.contact-wrap{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:start}
+.contact-av{width:100px;height:100px;border-radius:var(--r2);background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#fff;flex-shrink:0;position:relative;overflow:hidden;cursor:pointer;transition:transform .2s}
+.contact-av:hover{transform:scale(1.04)}
+.contact-av::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent)}
+.ripple-c{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);transform:scale(0);animation:rOut .7s ease forwards}
+@keyframes rOut{to{transform:scale(6);opacity:0}}
+.contact-cards{display:flex;flex-direction:column;gap:.8rem}
+.c-card{display:flex;align-items:center;gap:1rem;padding:.9rem 1.2rem;border-radius:var(--r);background:var(--surface);border:1px solid var(--rule);text-decoration:none;color:var(--ink);transition:border-color .25s,box-shadow .25s,transform .2s}
+.c-card:hover{border-color:rgba(27,58,107,.3);box-shadow:0 4px 16px rgba(27,58,107,.08);transform:translateX(4px)}
+.c-icon{width:36px;height:36px;border-radius:8px;flex-shrink:0;background:var(--accent-light);border:1px solid rgba(27,58,107,.15);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.c-lbl{font-size:.67rem;color:var(--muted);font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem}
+.c-val{font-size:.88rem;font-weight:500;color:var(--ink2)}
+
+/* FOOTER */
+footer{text-align:center;padding:1.6rem;border-top:1px solid var(--rule);font-size:.75rem;color:var(--muted);font-family:'Syne',sans-serif;letter-spacing:.05em}
+footer b{color:var(--accent);font-weight:700}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .stats-card{max-width:380px}
+  .contact-wrap{grid-template-columns:1fr}
+  .contact-av{margin:0 auto}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;inset:0;top:64px;background:var(--bg);padding:2rem;z-index:7999;gap:1.2rem}
+  .nav-toggle{display:flex}
+  section{padding:72px 1.2rem}
+  .hero-inner{gap:2rem}
+  .modal-box{max-height:95vh}
+  .modal-body{padding:1.2rem 1.2rem 1.6rem}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="ld-mono">YC</div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+</div>
+
+<nav id="nav">
+  <a class="nav-logo" href="#hero">Yaswanth C.</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">Electrical Engineering Professional
+          <span style="display:inline-flex;align-items:center;gap:.35rem;background:#e6f5ee;color:#0a5c36;font-size:.65rem;padding:.2rem .65rem;border-radius:99px;border:1px solid rgba(10,92,54,.25);margin-left:.5rem"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.8s ease-in-out infinite;display:inline-block"></span>Open to Work</span>
+        </div>
+        <h1 class="hero-name">Yaswanth<br/><em>Chlliboina</em></h1>
+        <p class="hero-sub">
+          B.Tech EEE student with hands-on experience in
+          <strong>PLC programming</strong>, <strong>33/11kV substation operations</strong>,
+          and <strong>embedded IoT systems</strong>. Driven by operational safety and smart energy solutions.
+        </p>
+        <div class="ctas">
+          <a href="#contact" class="btn btn-solid">Contact Me</a>
+          <a href="#projects" class="btn btn-ghost">View Projects</a>
+          <a href="Yaswanth_Chlliboina_Resume.pdf" download class="btn-resume">⬇ Download Resume</a>
+        </div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-label">At a Glance</div>
+        <div class="stat-row">
+          <div class="stat-item"><span class="stat-k">Current CGPA</span><span class="stat-v">8.56 / 10</span></div>
+          <div class="stat-item"><span class="stat-k">Internships</span><span class="stat-v">3 Completed</span></div>
+          <div class="stat-item"><span class="stat-k">PLC Training</span><span class="stat-v">6 Months</span></div>
+          <div class="stat-item"><span class="stat-k">Projects Built</span><span class="stat-v">6 Projects</span></div>
+          <div class="stat-item"><span class="stat-k">Graduation</span><span class="stat-v">B.Tech 2026</span></div>
+          <div class="stat-item"><span class="stat-k">Location</span><span class="stat-v">Visakhapatnam, AP</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Capabilities</div>
+      <h2 class="sec-title">Technical Skills</h2>
+      <div class="sec-rule"></div>
+      <p class="sec-desc">Hands-on proficiency across power systems, industrial automation, and embedded development.</p>
+    </div>
+    <div class="reveal">
+      <div class="skills-section">
+        <div class="skill-group-h" style="margin-bottom:.8rem">Hardware &amp; Power Systems</div>
+        <div class="chips-wrap">
+          <span class="chip">33/11kV Substation Operations</span>
+          <span class="chip">PLC Programming</span>
+          <span class="chip">STM32 F446RE</span>
+          <span class="chip">Arduino Uno / Nano</span>
+          <span class="chip">Raspberry Pi Pico</span>
+          <span class="chip">Smart Meter Operations</span>
+          <span class="chip">Internal Relays / DCU</span>
+          <span class="chip">RC522 RFID</span>
+          <span class="chip">HC-SR04 Ultrasonic</span>
+          <span class="chip">SG90 Servo / PWM</span>
+          <span class="chip">MAX7219 Dot-Matrix</span>
+          <span class="chip">DHT11 / DS1307 RTC</span>
+          <span class="chip">L298N Motor Driver</span>
+          <span class="chip">ESP8266 Wi-Fi</span>
+          <span class="chip">phyWAVE FG23</span>
+          <span class="chip">RB-iMX6ULL DCU</span>
+        </div>
+      </div>
+      <div class="skills-section">
+        <div class="skill-group-h" style="margin-bottom:.8rem">Software, Protocols &amp; Tools</div>
+        <div class="chips-wrap">
+          <span class="chip">Embedded C / HAL</span>
+          <span class="chip">Zephyr RTOS</span>
+          <span class="chip">DLMS / COSEM</span>
+          <span class="chip">MQTT Protocol</span>
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">C Programming</span>
+          <span class="chip">Arduino IDE</span>
+          <span class="chip">STM32CubeIDE</span>
+          <span class="chip">Gurux DLMS Director</span>
+          <span class="chip">PLC Software</span>
+          <span class="chip">KiCad</span>
+          <span class="chip">MATLAB</span>
+          <span class="chip">Git / GitHub</span>
+          <span class="chip">VS Code</span>
+          <span class="chip">Linux</span>
+        </div>
+      </div>
+      <div class="skills-section">
+        <div class="skill-group-h" style="margin-bottom:.8rem">Professional Skills</div>
+        <div class="chips-wrap">
+          <span class="chip">Technical Documentation</span>
+          <span class="chip">Analytical Problem Solving</span>
+          <span class="chip">Agile Teamwork</span>
+          <span class="chip">Critical Thinking</span>
+          <span class="chip">Adaptability</span>
+          <span class="chip">Real-Time Embedded Software</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Work History</div>
+      <h2 class="sec-title">Experience</h2>
+      <div class="sec-rule"></div>
+      <p class="sec-desc">Practical engineering exposure through industry internships and specialised training.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-meta">
+            <span class="tl-role">Intern — Full Stack Python</span>
+            <span class="tl-date">2025 · 3 Months</span>
+          </div>
+          <div class="tl-company">AICTE-Certified Program · Government of India</div>
+          <ul class="tl-desc">
+            <li>Built full-stack web applications using Python, Flask, HTML/CSS, and MySQL — covering both frontend and backend development.</li>
+            <li>Developed a functional web app with user authentication, database integration, and REST API endpoints.</li>
+            <li>Applied Python web skills in the CosmosView NASA Portal — integrating APOD and Mars Rover APIs with Django.</li>
+            <li>Certified by AICTE (All India Council for Technical Education) — Government of India body.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-meta">
+            <span class="tl-role">Intern — 33/11kV Substation</span>
+            <span class="tl-date">May – Jul 2024</span>
+          </div>
+          <div class="tl-company">APEPDCL · Andhra Pradesh Eastern Power Distribution Company</div>
+          <ul class="tl-desc">
+            <li>Monitored live 33/11kV electrical systems and supported daily substation operations under licensed engineers.</li>
+            <li>Assisted in relay protection checks — overcurrent and earth fault protection schemes in real distribution networks.</li>
+            <li>Applied classroom electrical concepts directly in a real power distribution environment.</li>
+            <li>Certified by APEPDCL on completion — utility-grade safety and operational protocols.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-meta">
+            <span class="tl-role">Trainee — PLC Programming</span>
+            <span class="tl-date">Jan – Jun 2023</span>
+          </div>
+          <div class="tl-company">Industrial Training Center · Pinagadi, Andhra Pradesh</div>
+          <ul class="tl-desc">
+            <li>Completed 6-month intensive PLC training — wrote and debugged ladder logic programs on industrial hardware.</li>
+            <li>Designed control sequences for motor start/stop, timer-based operations, and I/O interfacing.</li>
+            <li>Gained understanding of I/O modules, timers, counters, and industrial control sequences.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Built Things</div>
+      <h2 class="sec-title">Projects</h2>
+      <div class="sec-rule"></div>
+      <p class="sec-desc">Click any project card to see full technical details. Click the GitHub button to view source code.</p>
+    </div>
+
+    <div class="proj-section-label">⚡ Power &amp; Smart Grid</div>
+    <div class="proj-grid">
+      <div class="proj-card" onclick="openModal('smartmeter')">
+        <div class="proj-card-top">
+          <span class="proj-ico">⚡</span>
+          <a href="https://github.com/Yaswanth-Ch-24/smartmeter-load-control" target="_blank" class="proj-gh-btn" onclick="event.stopPropagation()">⌥ GitHub</a>
+        </div>
+        <span class="proj-cat cat-embedded">DLMS/COSEM · MQTT · Embedded C</span>
+        <div class="proj-title">SmartMeter Load Parameter &amp; Load Control via DCU</div>
+        <p class="proj-short">Remote load connect/disconnect via internal relay using DLMS/COSEM and MQTT — real AMI architecture used in India's smart grid rollout.</p>
+        <div class="proj-tags">
+          <span class="ptag">DLMS/COSEM</span><span class="ptag">MQTT</span><span class="ptag">phyWAVE FG23</span><span class="ptag">Gurux Director</span>
+        </div>
+        <div class="proj-hint">↗ Click to view full technical details</div>
+      </div>
+    </div>
+
+    <div class="proj-section-label">🔒 IoT &amp; Embedded Systems (STM32 F446RE)</div>
+    <div class="proj-grid">
+      <div class="proj-card" onclick="openModal('iot')">
+        <div class="proj-card-top">
+          <span class="proj-ico">🔐</span>
+          <a href="https://github.com/Yaswanth-Ch-24/iot-secure-asset-monitoring" target="_blank" class="proj-gh-btn" onclick="event.stopPropagation()">⌥ GitHub</a>
+        </div>
+        <span class="proj-cat cat-iot">STM32 F446RE · RFID · PIR · I2C · SPI</span>
+        <div class="proj-title">IoT Secure Asset Management &amp; Environmental Monitoring</div>
+        <p class="proj-short">RFID access control, PIR motion detection, DHT11 sensing, DS1307 RTC timestamps — all logged over ESP8266 Wi-Fi.</p>
+        <div class="proj-tags">
+          <span class="ptag">STM32 F446RE</span><span class="ptag">RC522 RFID</span><span class="ptag">DHT11</span><span class="ptag">ESP8266</span>
+        </div>
+        <div class="proj-hint">↗ Click to view full technical details</div>
+      </div>
+      <div class="proj-card" onclick="openModal('parking')">
+        <div class="proj-card-top">
+          <span class="proj-ico">🅿️</span>
+          <a href="https://github.com/Yaswanth-Ch-24/smart-parking-system" target="_blank" class="proj-gh-btn" onclick="event.stopPropagation()">⌥ GitHub</a>
+        </div>
+        <span class="proj-cat cat-iot">STM32 F446RE · HC-SR04 · SPI · PWM</span>
+        <div class="proj-title">Smart Parking Lot Management &amp; Dynamic Guidance System</div>
+        <p class="proj-short">Ultrasonic vehicle detection, servo gate control, and MAX7219 dot-matrix display for real-time slot availability guidance.</p>
+        <div class="proj-tags">
+          <span class="ptag">STM32 F446RE</span><span class="ptag">HC-SR04</span><span class="ptag">MAX7219</span><span class="ptag">SPI/PWM</span>
+        </div>
+        <div class="proj-hint">↗ Click to view full technical details</div>
+      </div>
+      <div class="proj-card" onclick="openModal('vending')">
+        <div class="proj-card-top">
+          <span class="proj-ico">🍫</span>
+          <a href="https://github.com/Yaswanth-Ch-24/smart-vending-machine-zephyr" target="_blank" class="proj-gh-btn" onclick="event.stopPropagation()">⌥ GitHub</a>
+        </div>
+        <span class="proj-cat cat-rtos">STM32 F446RE · Zephyr RTOS · Multi-threaded</span>
+        <div class="proj-title">Automated Smart Vending Machine — Zephyr RTOS</div>
+        <p class="proj-short">5 concurrent Zephyr RTOS threads managing keypad input, servo dispensing, ultrasonic verification, and Wi-Fi inventory sync.</p>
+        <div class="proj-tags">
+          <span class="ptag">Zephyr RTOS</span><span class="ptag">STM32 F446RE</span><span class="ptag">I2C LCD</span><span class="ptag">ESP8266</span>
+        </div>
+        <div class="proj-hint">↗ Click to view full technical details</div>
+      </div>
+    </div>
+
+    <div class="proj-section-label">🌐 Full Stack Web</div>
+    <div class="proj-grid">
+      <div class="proj-card" onclick="openModal('cosmos')">
+        <div class="proj-card-top">
+          <span class="proj-ico">🚀</span>
+          <a href="https://github.com/Yaswanth-Ch-24/cosmosview-nasa-portal" target="_blank" class="proj-gh-btn" onclick="event.stopPropagation()">⌥ GitHub</a>
+        </div>
+        <span class="proj-cat cat-web">Python · Django · NASA API · Full Stack</span>
+        <div class="proj-title">CosmosView — NASA Astronomy Portal</div>
+        <p class="proj-short">Full-stack Django portal integrating NASA APOD and Mars Rover APIs with date-range search and a personal Favorites module.</p>
+        <div class="proj-tags">
+          <span class="ptag">Python</span><span class="ptag">Django</span><span class="ptag">NASA APOD API</span><span class="ptag">MySQL</span>
+        </div>
+        <div class="proj-hint">↗ Click to view full technical details</div>
+      </div>
+    </div>
+
+    <div class="proj-section-label">🤖 Robotics &amp; IoT</div>
+    <div class="proj-grid">
+      <div class="proj-card" onclick="openModal('rccar')">
+        <div class="proj-card-top">
+          <span class="proj-ico">🚗</span>
+          <a href="https://github.com/Yaswanth-Ch-24/bluetooth-rc-car-arduino" target="_blank" class="proj-gh-btn" onclick="event.stopPropagation()">⌥ GitHub</a>
+        </div>
+        <span class="proj-cat cat-robotics">Arduino · Bluetooth · HC-05 · L298N</span>
+        <div class="proj-title">DIY Bluetooth RC Car — Arduino Uno</div>
+        <p class="proj-short">Fully wireless RC vehicle controlled via Android app over HC-05 Bluetooth. L298N motor driver for PWM speed and direction control.</p>
+        <div class="proj-tags">
+          <span class="ptag">Arduino Uno</span><span class="ptag">HC-05</span><span class="ptag">L298N</span><span class="ptag">Android App</span>
+        </div>
+        <div class="proj-hint">↗ Click to view full technical details</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Academic Background</div>
+      <h2 class="sec-title">Education</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-yr">2022 – 2026 · Currently Pursuing</div>
+        <div class="edu-deg">B.Tech in Electrical &amp; Electronics Engineering</div>
+        <div class="edu-inst">Dr. Lankapalli Bullayya College of Engineering</div>
+        <div class="edu-loc">Resavanipalem, Maddilipalem, Andhra Pradesh</div>
+        <span class="edu-score">CGPA 8.56 / 10</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-yr">2021 – 2023</div>
+        <div class="edu-deg">Diploma in Electrical &amp; Electronics Engineering</div>
+        <div class="edu-inst">Welfare Institute of Science and Technology</div>
+        <div class="edu-loc">Pinagadi, Pendurthi, Andhra Pradesh</div>
+        <span class="edu-score">73.1%</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-yr">Completed 2020</div>
+        <div class="edu-deg">Secondary School Education (ICSE)</div>
+        <div class="edu-inst">St. Ann's English Medium School</div>
+        <div class="edu-loc">Gopalapatanam, Visakhapatnam, Andhra Pradesh</div>
+        <span class="edu-score">62.16%</span>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:3rem">
+      <div class="sec-label">Languages</div>
+      <div class="lang-row">
+        <div class="lang-pill"><span class="lang-flag">🇬🇧</span><div><div class="lang-nm">English</div><div class="lang-lv">Professional</div></div></div>
+        <div class="lang-pill"><span class="lang-flag">🇮🇳</span><div><div class="lang-nm">Telugu</div><div class="lang-lv">Native</div></div></div>
+        <div class="lang-pill"><span class="lang-flag">🇮🇳</span><div><div class="lang-nm">Hindi</div><div class="lang-lv">Conversational</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background:var(--bg2)">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Credentials</div>
+      <h2 class="sec-title">Certifications</h2>
+      <div class="sec-rule"></div>
+      <p class="sec-desc">Government-recognised and industry-relevant certifications earned alongside academic coursework.</p>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-yr">2024 · APEPDCL</div>
+        <div class="edu-deg">Substation Operations Training &amp; Certification</div>
+        <div class="edu-inst">Andhra Pradesh Eastern Power Distribution Company Limited</div>
+        <div class="edu-loc">Live 33/11kV Substation — Andhra Pradesh</div>
+        <span class="edu-score">Utility-Grade Certified</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-yr">2025 · AICTE</div>
+        <div class="edu-deg">Full Stack Python — Training &amp; Certification</div>
+        <div class="edu-inst">All India Council for Technical Education</div>
+        <div class="edu-loc">Government of India</div>
+        <span class="edu-score">AICTE Certified</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-yr">2025 · NPTEL</div>
+        <div class="edu-deg">Data Science Using Python</div>
+        <div class="edu-inst">National Programme on Technology Enhanced Learning</div>
+        <div class="edu-loc">IIT / Government of India</div>
+        <span class="edu-score">NPTEL Certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Get in Touch</div>
+      <h2 class="sec-title">Contact</h2>
+      <div class="sec-rule"></div>
+      <p class="sec-desc">Open to opportunities in power systems, industrial automation, and embedded engineering.</p>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="contact-av" id="av">
+        <div class="ripple-c" id="rc"></div>
+        <!-- Replace profile.jpg with your actual photo file -->
+        <img src="profile.jpg" alt="Yaswanth Chlliboina"
+             style="width:100%;height:100%;object-fit:cover;border-radius:inherit;position:absolute;inset:0"
+             onerror="this.style.display='none';document.getElementById('av-initials').style.display='flex'">
+        <div id="av-initials" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#fff">YC</div>
+      </div>
+      <div class="contact-cards">
+        <a href="mailto:yaswanth2452005@gmail.com" class="c-card">
+          <div class="c-icon">✉️</div>
+          <div><div class="c-lbl">Email</div><div class="c-val">yaswanth2452005@gmail.com</div></div>
+        </a>
+        <a href="tel:+916303130853" class="c-card">
+          <div class="c-icon">📱</div>
+          <div><div class="c-lbl">Phone</div><div class="c-val">+91 6303 130 853</div></div>
+        </a>
+        <div class="c-card">
+          <div class="c-icon">📍</div>
+          <div><div class="c-lbl">Location</div><div class="c-val">Visakhapatnam, Andhra Pradesh</div></div>
+        </div>
+        <a href="https://www.linkedin.com/in/yaswanth-chlliboina/" target="_blank" class="c-card">
+          <div class="c-icon">🔗</div>
+          <div><div class="c-lbl">LinkedIn</div><div class="c-val">yaswanth-chlliboina →</div></div>
+        </a>
+        <a href="https://github.com/Yaswanth-Ch-24" target="_blank" class="c-card">
+          <div class="c-icon">💻</div>
+          <div><div class="c-lbl">GitHub</div><div class="c-val">github.com/Yaswanth-Ch-24 →</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-form reveal">
+      <div class="form-title">✉️ Send me a message</div>
+      <!-- 
+        FORMSPREE SETUP (5 minutes):
+        1. Go to formspree.io and sign up free with yaswanth2452005@gmail.com
+        2. Click "New Form" → name it "Portfolio Contact"
+        3. Copy the endpoint URL (looks like: https://formspree.io/f/xyzabcde)
+        4. Replace the action URL below with your endpoint
+      -->
+      <form id="contact-form" action="https://formspree.io/f/REPLACE_WITH_YOUR_ENDPOINT" method="POST">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="cf-name">Your Name</label>
+            <input class="form-input" type="text" id="cf-name" name="name" placeholder="Recruiter / Engineer" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-email">Your Email</label>
+            <input class="form-input" type="email" id="cf-email" name="email" placeholder="you@company.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-company">Company / Organisation</label>
+            <input class="form-input" type="text" id="cf-company" name="company" placeholder="Optional">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-subject">Subject</label>
+            <input class="form-input" type="text" id="cf-subject" name="subject" placeholder="Job opportunity / Collaboration" required>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="cf-message">Message</label>
+            <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell me about the role, project, or opportunity..." required></textarea>
+          </div>
+        </div>
+        <!-- Honeypot spam prevention -->
+        <input type="text" name="_gotcha" style="display:none">
+        <input type="hidden" name="_subject" value="Portfolio Contact — Yaswanth Chlliboina">
+        <button type="submit" class="form-submit" id="form-submit-btn">
+          <span id="submit-text">Send Message →</span>
+        </button>
+        <div class="form-status" id="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Yaswanth Chlliboina &nbsp;·&nbsp; <b>B.Tech Electrical &amp; Electronics Engineering</b> &nbsp;·&nbsp; 2026
+</footer>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal-backdrop" id="modal-backdrop" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-top">
+      <span id="modal-top-title" style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--ink)"></span>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ── PROJECTS DATA ───────────────────────────── */
+const PROJECTS = {
+  smartmeter: {
+    ico:'⚡', cat:'cat-embedded', catLabel:'Smart Metering · DLMS/COSEM · Embedded C',
+    title:'SmartMeter Load Parameter & Load Control via DCU',
+    github:'https://github.com/Yaswanth-Ch-24/smartmeter-load-control',
+    diagramFile:'circuits/smartmeter_circuit.svg',
+    diagramLabel:'SmartMeter System Architecture',
+    overview:'A remote load control system for smart metering infrastructure using industry-standard DLMS/COSEM and MQTT protocols. The system enables bidirectional communication between a smart meter and a Data Concentrator Unit (DCU), with embedded C logic for real-time parameter monitoring and relay-based load switching. This is the exact architecture used in India\'s RDSS (Revamped Distribution Sector Scheme) 250-million smart meter deployment under the Ministry of Power.',
+    features:[
+      'Remote load connect/disconnect via internal relay — meter can be switched on/off from DCU command',
+      'DLMS/COSEM (IEC 62056) protocol for secure, structured meter-to-DCU communication',
+      'MQTT messaging for lightweight, low-latency data transfer to head-end server',
+      'Gurux DLMS Director tracks live voltage, current, power factor, and energy consumption',
+      'phyWAVE FG23 wireless module handles RF communication between meter and DCU',
+      'RB-iMX6ULL (Linux-based) Data Concentrator Unit aggregates data from multiple meters',
+    ],
+    arch:`[Smart Meter] ←── DLMS/COSEM ──→ [DCU (RB-iMX6ULL)]
+       │  phyWAVE FG23 RF            │
+  Relay Control                  MQTT Broker
+  (Load ON/OFF)                      │
+  Real-time params              [Remote Server / HES]`,
+    tags:['DLMS/COSEM','MQTT','phyWAVE FG23','RB-iMX6ULL','Embedded C','Gurux Director','IEC 62056']
+  },
+  iot: {
+    ico:'🔐', cat:'cat-iot', catLabel:'STM32 F446RE · RFID · PIR · DHT11 · RTC',
+    title:'IoT Secure Asset Management & Environmental Monitoring System',
+    github:'https://github.com/Yaswanth-Ch-24/iot-secure-asset-monitoring',
+    diagramFile:'circuits/iot_circuit.svg',
+    diagramLabel:'STM32 F446RE — Component Wiring Diagram',
+    overview:'A complete IoT security and environmental monitoring gateway on the STM32 F446RE Nucleo board. The system combines RFID-based access control, PIR motion detection, real-time environmental sensing, and DS1307 RTC timestamping — all logged over UART and transmitted via ESP8266 to a remote server. A PC simulator is included so anyone can run it without hardware.',
+    features:[
+      'RC522 RFID (SPI1, PA4–PA7) — authorized card access control with Green/Red LED feedback',
+      'HC-SR501 PIR (GPIO EXTI, PC0) — triggers Yellow LED + buzzer alert on motion detection',
+      'DHT11 (GPIO bit-bang, PA9) — temperature and humidity read every 5 seconds',
+      'DS1307 RTC (I2C1, PB6/PB7) — timestamps every event: [2026-03-15 09:32:14] ACCESS GRANTED',
+      'ESP8266 (USART2, PA2/PA3) — sends all logs to remote server via AT+CIPSEND commands',
+      'UART debug at 115200 baud (USART1 ST-Link) — full real-time event log on PC terminal',
+    ],
+    arch:`STM32 F446RE Nucleo
+├── SPI1   → RC522 RFID (CS=PA4, SCK=PA5, MOSI=PA7, MISO=PA6)
+├── I2C1   → DS1307 RTC (SDA=PB7, SCL=PB6)
+├── GPIO   → DHT11 (PA9), PIR HC-SR501 (PC0 EXTI)
+├── USART2 → ESP8266 Wi-Fi (TX=PA2, RX=PA3)
+└── USART1 → ST-Link Debug Terminal (115200 baud)`,
+    tags:['STM32 F446RE','RC522 RFID','SPI1','DHT11','DS1307 RTC','I2C1','HC-SR501 PIR','ESP8266','USART2','Embedded C / HAL']
+  },
+  parking: {
+    ico:'🅿️', cat:'cat-iot', catLabel:'STM32 F446RE · HC-SR04 · MAX7219 · SPI · PWM',
+    title:'Smart Parking Lot Management & Dynamic Guidance System',
+    github:'https://github.com/Yaswanth-Ch-24/smart-parking-system',
+    diagramFile:'circuits/parking_circuit.svg',
+    diagramLabel:'STM32 F446RE — Parking System Wiring',
+    overview:'A smart parking infrastructure system on STM32 F446RE that detects vehicles at entry/exit using HC-SR04 ultrasonic sensors, controls automated gates with SG90 servo motors via TIM1 PWM, and displays real-time parking slot availability on a MAX7219 dot-matrix display over SPI2. All events are logged at 115200 baud. A PC terminal simulator replicates the exact UART output without hardware.',
+    features:[
+      'HC-SR04 Entry ultrasonic (TRIG=PA0, ECHO=PA1, TIM2) — detects vehicle at <20cm threshold',
+      'HC-SR04 Exit ultrasonic (TRIG=PA4, ECHO=PB0, TIM3) — tracks vehicles leaving the lot',
+      'SG90 servo gates via TIM1 PWM (Entry=PA8 CH1, Exit=PA9 CH2) — 1ms=closed, 2ms=open 90°',
+      'MAX7219 dot-matrix display (SPI2: DIN=PC3, CLK=PB10, CS=PB12) — shows "X FREE" or "FULL"',
+      'Per-slot Red/Green LED pairs (Slot 1: PC4/PC5, Slot 2: PB13/PB14, Slot 3: PB15/PD2)',
+      'UART logging at 115200 baud — entry, slot assigned, exit, release events with timestamps',
+    ],
+    arch:`Entry Lane:                      Exit Lane:
+[HC-SR04, PA0/PA1]              [HC-SR04, PA4/PB0]
+       ↓ vehicle detected               ↓ vehicle leaving
+[TIM1 CH1 PWM → SG90]          [TIM1 CH2 PWM → SG90]
+  Gate opens (90°)                Gate opens (90°)
+       ↓                                 ↓
+[Slot counter--]                [Slot counter++]
+       ↓
+[MAX7219 SPI2 → "X FREE"]
+[Slot LED → Red (Occupied)]`,
+    tags:['STM32 F446RE','HC-SR04','TIM2/TIM3','SG90 Servo','TIM1 PWM','MAX7219','SPI2','GPIO LEDs','Embedded C / HAL']
+  },
+  vending: {
+    ico:'🍫', cat:'cat-rtos', catLabel:'STM32 F446RE · Zephyr RTOS · 5 Threads',
+    title:'Automated Smart Vending Machine — Zephyr RTOS',
+    github:'https://github.com/Yaswanth-Ch-24/smart-vending-machine-zephyr',
+    diagramFile:'circuits/vending_circuit.svg',
+    diagramLabel:'STM32 F446RE — Vending Machine Wiring (Zephyr RTOS)',
+    overview:'A multi-threaded smart vending machine running on Zephyr RTOS on STM32 F446RE. Five concurrent threads handle keypad scanning, servo dispensing, delivery verification, Wi-Fi inventory sync, and LCD display — all coordinated with Zephyr message queues and semaphores. Zephyr RTOS is used in real commercial products by Nordic Semiconductor, Intel, and Google — demonstrating production-grade embedded skills beyond Arduino development.',
+    features:[
+      'keypad_thread — scans 4×4 matrix GPIO (Rows: PB3-PB6, Cols: PC7/PA8/PA9/PA10) every 50ms',
+      'dispense_thread — receives product ID via msgq_keypad, drives SG90 servo TIM1 PWM (PA0): 1ms=locked, 1.5ms=dispense',
+      'verify_thread — fires HC-SR04 (TRIG=PA1, ECHO=PA4) after dispense, confirms item at <30cm',
+      'wifi_thread — sends inventory updates + low-stock alerts via ESP8266 AT commands (USART2, PA2/PA3)',
+      'display_thread — updates 16×2 I2C LCD PCF8574 backpack (I2C1, SDA=PB7, SCL=PB8, addr 0x27)',
+      'Thread sync: k_msgq_define (keypad→dispense), k_sem_define (dispense→verify), k_mutex for shared state',
+    ],
+    arch:`Zephyr RTOS Kernel — STM32 F446RE
+├── keypad_thread   (prio 5) → k_msgq: msgq_keypad
+├── dispense_thread (prio 4) → reads msgq_keypad → TIM1 PWM servo
+│                              → k_sem_give: sem_verify
+├── verify_thread   (prio 4) → k_sem_take: sem_verify → HC-SR04
+│                              → k_msgq: msgq_inventory
+├── wifi_thread     (prio 6) → reads msgq_inventory → USART2 AT cmds
+└── display_thread  (prio 7) → k_sem: sem_display → I2C1 LCD`,
+    tags:['STM32 F446RE','Zephyr RTOS v3.5+','Embedded C','4×4 Keypad','SG90 Servo','HC-SR04','I2C LCD','ESP8266','USART2','west build']
+  },
+  cosmos: {
+    ico:'🚀', cat:'cat-web', catLabel:'Python · Django · NASA APIs · Full Stack',
+    title:'CosmosView — NASA Astronomy Portal',
+    github:'https://github.com/Yaswanth-Ch-24/cosmosview-nasa-portal',
+    diagramFile:'circuits/cosmosview_arch.svg',
+    diagramLabel:'CosmosView — Django System Architecture',
+    overview:'A full-stack web application built with Python and Django that integrates multiple NASA public APIs to deliver astronomy photos, Mars rover imagery, and space exploration data. Features date-range search, a personal Favorites module, user authentication, and a responsive UI backed by a SQLite/MySQL database.',
+    features:[
+      'APOD module — NASA Astronomy Picture of the Day with date-range search and HD image viewing',
+      'Mars Rover Photos — filter by rover (Curiosity, Opportunity, Spirit), earth date, and camera type',
+      'Favorites module — authenticated users can save/remove images; persisted in MySQL/SQLite',
+      'REST API integration — NASA APOD and Mars Rover APIs with proper key management via .env',
+      'Django session-based authentication — user register, login, logout with protected routes',
+      'Responsive UI — works on desktop and mobile; full error handling for invalid dates/API limits',
+    ],
+    arch:`Browser → Django URL Router
+├── /          → apod/views.py → NASA APOD API → home.html
+├── /mars/     → mars_rover/views.py → NASA Mars API → mars.html
+├── /favorites/→ favorites/views.py → SQLite/MySQL → favorites.html
+└── /admin/    → Django Admin (manage content)
+
+NASA_API_KEY stored in .env (free key at api.nasa.gov)`,
+    tags:['Python 3.10+','Django 4.2','NASA APOD API','Mars Rover API','SQLite / MySQL','HTML5 / CSS3','JavaScript','Session Auth']
+  },
+  rccar: {
+    ico:'🚗', cat:'cat-robotics', catLabel:'Arduino Uno · Bluetooth · HC-05 · L298N',
+    title:'DIY Bluetooth RC Car — Arduino Uno',
+    github:'https://github.com/Yaswanth-Ch-24/bluetooth-rc-car-arduino',
+    diagramFile:'circuits/rccar_circuit.svg',
+    diagramLabel:'Arduino Uno — RC Car Wiring Diagram',
+    overview:'A complete DIY Bluetooth-controlled RC car built from scratch — hardware assembly, firmware development, and Android app integration. The HC-05 Bluetooth module bridges the Android smartphone app to the Arduino Uno over UART, with the L298N dual motor driver handling PWM speed control and direction switching. The full project covers hardware, firmware, and mobile app.',
+    features:[
+      'HC-05 Bluetooth module (UART, 9600 baud) — pairs with Android phone, receives F/B/L/R/S commands',
+      'L298N dual H-bridge motor driver — controls 2 DC motors with PWM speed (pins 3,4,5,6,7,8)',
+      'Arduino Uno firmware — parses serial commands, maps to motor direction and PWM duty cycle',
+      'Custom Android controller app — virtual joystick/button UI, sends single-char commands over BT',
+      'Li-ion battery powered — lightweight, portable chassis with modular wiring for easy maintenance',
+      'Fully open-source — firmware (.ino), circuit diagram, and APK all in the repository',
+    ],
+    arch:`[Android Phone]
+    │ Bluetooth (HC-05 paired, PIN: 1234)
+[HC-05 Module] ── UART TX/RX ──> [Arduino Uno]
+                                       │ digitalWrite / analogWrite
+                               [L298N H-Bridge Driver]
+                                  ┌────┴────┐
+                             [Motor A]   [Motor B]
+                          (Left wheels) (Right wheels)`,
+    tags:['Arduino Uno','HC-05 Bluetooth','L298N H-Bridge','PWM Motor Control','C / Arduino IDE','Android App','Li-ion Battery']
+  }
+};
+
+/* ── MODAL LOGIC ─────────────────────────────── */
+function openModal(id) {
+  const p = PROJECTS[id];
+  if (!p) return;
+  document.getElementById('modal-top-title').textContent = p.title;
+  document.getElementById('modal-body').innerHTML = `
+    <span class="modal-ico">${p.ico}</span>
+    <span class="modal-cat ${p.cat}">${p.catLabel}</span>
+    <div class="modal-title">${p.title}</div>
+    <div class="modal-section-h">Overview</div>
+    <p style="font-size:.88rem;color:var(--ink2);line-height:1.8;margin-bottom:.5rem">${p.overview}</p>
+    <div class="modal-section-h">Key Features</div>
+    <ul class="modal-desc">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    <div class="modal-section-h">System Architecture</div>
+    <div class="modal-arch">${p.arch}</div>
+    <div class="modal-section-h">Circuit / Architecture Diagram</div>
+    <div class="circuit-wrap">
+      <div class="circuit-toolbar">
+        <span class="circuit-title">🔌 ${p.diagramLabel || 'Circuit Diagram'}</span>
+        <div class="circuit-actions">
+          <button class="circuit-btn" onclick="zoomCircuit(this,-1)">− Zoom out</button>
+          <button class="circuit-btn" onclick="zoomCircuit(this,1)">+ Zoom in</button>
+          <a href="${p.diagramFile}" download class="circuit-btn" style="text-decoration:none">⬇ Download SVG</a>
+        </div>
+      </div>
+      <div class="circuit-svg-wrap" id="svgwrap-${id}">
+        <div id="svgcontent-${id}">Loading diagram...</div>
+      </div>
+    </div>
+    <div class="modal-section-h">Tech Stack</div>
+    <div class="modal-tags">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+    <div class="modal-links">
+      <a href="${p.github}" target="_blank" class="modal-gh-btn">⌥ View on GitHub →</a>
+    </div>`;
+  document.getElementById('modal-backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-backdrop')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modal-backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+
+/* ── LOADER ──────────────────────────────────── */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('gone'),1800);
+});
+
+/* ── NAV ─────────────────────────────────────── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>50));
+document.getElementById('nav-toggle').addEventListener('click',()=>{
+  document.getElementById('nav-links').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('nav-links').classList.remove('open'));
+});
+
+/* ── INTERSECTION OBSERVER ───────────────────── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal,.tl-item,.proj-card,.edu-card').forEach(el=>obs.observe(el));
+
+/* ── RIPPLE AVATAR ───────────────────────────── */
+const av=document.getElementById('av'),rc=document.getElementById('rc');
+function mkRipple(){
+  const r=document.createElement('div');r.className='ripple';
+  const s=av.offsetWidth;
+  r.style.cssText=`width:${s}px;height:${s}px;left:0;top:0;`;
+  rc.appendChild(r);r.addEventListener('animationend',()=>r.remove());
+}
+if(av){av.addEventListener('click',mkRipple);setInterval(mkRipple,2800)}
+</script>
+<!-- OPEN TO WORK FLOATING BANNER -->
+<div class="otw-banner">
+  <span class="otw-dot"></span>
+  Open to GET / Internship roles — 2026
+</div>
+
+<script>
+/* ── CIRCUIT DIAGRAM LOADER ─────────────────── */
+const SVG_CACHE = {};
+
+async function loadCircuitDiagram(id, file) {
+  const container = document.getElementById('svgcontent-' + id);
+  if (!container) return;
+  if (SVG_CACHE[file]) { container.innerHTML = SVG_CACHE[file]; return; }
+  try {
+    const res = await fetch(file);
+    if (res.ok) {
+      const svg = await res.text();
+      SVG_CACHE[file] = svg;
+      container.innerHTML = svg;
+    } else {
+      // Fallback: show inline placeholder if file not found yet
+      container.innerHTML = buildInlineDiagram(id);
+    }
+  } catch {
+    container.innerHTML = buildInlineDiagram(id);
+  }
+}
+
+function buildInlineDiagram(id) {
+  const p = PROJECTS[id];
+  // Render the inline SVG diagrams directly from embedded data
+  const diagrams = {
+    iot:       '/home/claude/stm32_repos/iot-secure-asset-monitoring/docs/circuit_diagram.svg',
+    parking:   '/home/claude/stm32_repos/smart-parking-system/docs/circuit_diagram.svg',
+    vending:   '/home/claude/stm32_repos/smart-vending-machine-zephyr/docs/circuit_diagram.svg',
+    smartmeter:'/home/claude/github_repos/smartmeter/docs/circuit_diagram.svg',
+    rccar:     '/home/claude/github_repos/bluetooth-rc-car/docs/circuit_diagram.svg',
+    cosmos:    '/home/claude/github_repos/cosmosview/docs/architecture_diagram.svg',
+  };
+  // Inline fallback message with link to GitHub
+  return `<div style="padding:2rem;text-align:center;color:var(--muted);font-family:var(--font-sans)">
+    <div style="font-size:2rem;margin-bottom:.5rem">🔌</div>
+    <div style="font-size:.85rem;font-weight:600;margin-bottom:.3rem">Circuit diagram available in GitHub repo</div>
+    <div style="font-size:.75rem;margin-bottom:.8rem">docs/circuit_diagram.svg</div>
+    <a href="${p ? p.github : '#'}/blob/main/docs/circuit_diagram.svg" target="_blank"
+       style="font-size:.8rem;color:var(--accent);font-weight:600;text-decoration:none;
+              border:1px solid var(--accent);padding:.3rem .8rem;border-radius:5px">
+      View on GitHub →
+    </a>
+  </div>`;
+}
+
+/* Zoom by changing min-width of svg inside wrap */
+function zoomCircuit(btn, dir) {
+  const wrap = btn.closest('.circuit-wrap').querySelector('.circuit-svg-wrap svg');
+  if (!wrap) return;
+  const cur = parseInt(wrap.style.minWidth) || 600;
+  wrap.style.minWidth = Math.max(400, Math.min(1800, cur + dir * 150)) + 'px';
+}
+
+/* Patch openModal to load diagram after render */
+const _origOpen = openModal;
+window.openModal = function(id) {
+  _origOpen(id);
+  const p = PROJECTS[id];
+  if (p && p.diagramFile) {
+    setTimeout(() => loadCircuitDiagram(id, p.diagramFile), 80);
+  }
+};
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn    = document.getElementById('form-submit-btn');
+    const txt    = document.getElementById('submit-text');
+    const status = document.getElementById('form-status');
+    btn.disabled = true;
+    txt.textContent = 'Sending...';
+    try {
+      const res = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        status.className = 'form-status success';
+        status.textContent = '✅ Message sent! I\'ll get back to you within 24 hours.';
+        contactForm.reset();
+        txt.textContent = 'Send Message →';
+      } else {
+        throw new Error('Server error');
+      }
+    } catch {
+      status.className = 'form-status error';
+      status.innerHTML = '❌ Something went wrong. Please email me directly at <a href="mailto:yaswanth2452005@gmail.com" style="color:inherit;text-decoration:underline">yaswanth2452005@gmail.com</a>';
+      txt.textContent = 'Send Message →';
+    }
+    btn.disabled = false;
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <filter id="sh"><feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.4"/></filter>
+    <filter id="sh2"><feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.3"/></filter>
+    <linearGradient id="unoGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a3a6a"/><stop offset="100%" stop-color="#0d1f3a"/></linearGradient>
+    <linearGradient id="btGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a1a4a"/><stop offset="100%" stop-color="#0d0d2e"/></linearGradient>
+    <linearGradient id="l298Grad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2a1a0a"/><stop offset="100%" stop-color="#150d05"/></linearGradient>
+    <linearGradient id="motorGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#555"/><stop offset="100%" stop-color="#333"/></linearGradient>
+    <linearGradient id="battGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient>
+    <linearGradient id="phoneGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a1a2e"/><stop offset="100%" stop-color="#0d0d1a"/></linearGradient>
+  </defs>
+
+  <rect width="900" height="620" fill="#f5f5f0"/>
+  <rect x="0" y="0" width="900" height="36" fill="#1e293b"/>
+  <text x="450" y="14" text-anchor="middle" fill="white" font-size="11" font-weight="bold">DIY Bluetooth RC Car — Circuit Diagram</text>
+  <text x="450" y="28" text-anchor="middle" fill="#94a3b8" font-size="8.5">Arduino Uno · HC-05 Bluetooth · L298N Motor Driver · Yaswanth Chlliboina</text>
+
+  <!-- ══ ARDUINO UNO (center) ══ -->
+  <g filter="url(#sh)">
+    <rect x="310" y="120" width="250" height="330" rx="8" fill="url(#unoGrad)"/>
+    <rect x="316" y="126" width="238" height="318" rx="6" fill="none" stroke="#1e40af" stroke-width="2"/>
+    <!-- USB-B port -->
+    <rect x="368" y="123" width="45" height="18" rx="3" fill="#555" stroke="#333" stroke-width="1"/>
+    <rect x="374" y="125" width="33" height="14" rx="2" fill="#222"/>
+    <text x="390" y="136" text-anchor="middle" fill="#888" font-size="6">USB-B</text>
+    <!-- ATmega328P chip -->
+    <rect x="358" y="220" width="90" height="75" rx="3" fill="#111" stroke="#333" stroke-width="1.5"/>
+    <text x="403" y="248" text-anchor="middle" fill="#888" font-size="7">ATmega</text>
+    <text x="403" y="260" text-anchor="middle" fill="#888" font-size="7">328P</text>
+    <text x="403" y="272" text-anchor="middle" fill="#555" font-size="6">DIP-28</text>
+    <text x="403" y="284" text-anchor="middle" fill="#555" font-size="6">Arduino Uno</text>
+    <!-- MCU legs -->
+    <g fill="#888">
+      <rect x="356" y="225" width="4" height="4"/><rect x="356" y="234" width="4" height="4"/>
+      <rect x="356" y="243" width="4" height="4"/><rect x="356" y="252" width="4" height="4"/>
+      <rect x="356" y="261" width="4" height="4"/><rect x="356" y="270" width="4" height="4"/>
+      <rect x="448" y="225" width="4" height="4"/><rect x="448" y="234" width="4" height="4"/>
+      <rect x="448" y="243" width="4" height="4"/><rect x="448" y="252" width="4" height="4"/>
+      <rect x="448" y="261" width="4" height="4"/><rect x="448" y="270" width="4" height="4"/>
+    </g>
+    <!-- Crystal -->
+    <rect x="454" y="240" width="18" height="28" rx="2" fill="#c8a000" stroke="#a07800" stroke-width="1"/>
+    <text x="463" y="258" text-anchor="middle" fill="#1a1a00" font-size="5.5">16MHz</text>
+    <!-- Power LED -->
+    <circle cx="490" cy="155" r="5" fill="#00ff00" opacity="0.9"/>
+    <text x="490" y="169" text-anchor="middle" fill="#4ade80" font-size="6">PWR</text>
+    <!-- Pin header rows -->
+    <g fill="#c0c0c0" stroke="#888" stroke-width="0.5">
+      <!-- Digital pins (right side) -->
+      <rect x="318" y="152" width="9" height="9" rx="1"/><rect x="318" y="165" width="9" height="9" rx="1"/>
+      <rect x="318" y="178" width="9" height="9" rx="1"/><rect x="318" y="191" width="9" height="9" rx="1"/>
+      <rect x="318" y="204" width="9" height="9" rx="1"/><rect x="318" y="217" width="9" height="9" rx="1"/>
+      <rect x="318" y="295" width="9" height="9" rx="1"/><rect x="318" y="308" width="9" height="9" rx="1"/>
+      <rect x="318" y="321" width="9" height="9" rx="1"/><rect x="318" y="334" width="9" height="9" rx="1"/>
+      <rect x="318" y="347" width="9" height="9" rx="1"/>
+      <!-- Left side pins -->
+      <rect x="543" y="152" width="9" height="9" rx="1"/><rect x="543" y="165" width="9" height="9" rx="1"/>
+      <rect x="543" y="178" width="9" height="9" rx="1"/><rect x="543" y="191" width="9" height="9" rx="1"/>
+      <rect x="543" y="204" width="9" height="9" rx="1"/>
+    </g>
+    <!-- Pin labels -->
+    <g fill="#60a5fa" font-size="7" font-family="'Courier New', monospace">
+      <text x="330" y="159">D0 (RX)</text><text x="330" y="172">D1 (TX)</text>
+      <text x="330" y="185">D3 (ENA)</text><text x="330" y="198">D4 (IN1)</text>
+      <text x="330" y="211">D5 (IN2)</text><text x="330" y="224">D6 (IN3)</text>
+      <text x="330" y="302">D7 (IN4)</text><text x="330" y="315">D9 (ENB)</text>
+      <text x="330" y="328">5V</text><text x="330" y="341">3.3V</text>
+      <text x="330" y="354">GND</text>
+    </g>
+    <g fill="#60a5fa" font-size="7" font-family="'Courier New', monospace" text-anchor="end">
+      <text x="540" y="159">VIN</text><text x="540" y="172">GND</text>
+      <text x="540" y="185">5V</text><text x="540" y="198">A0</text>
+      <text x="540" y="211">A1</text>
+    </g>
+    <!-- Arduino label -->
+    <text x="403" y="400" text-anchor="middle" fill="#60a5fa" font-size="8" font-weight="bold" font-family="'Courier New', monospace">Arduino Uno R3</text>
+    <text x="403" y="415" text-anchor="middle" fill="#1e40af" font-size="7">ATmega328P · 16MHz</text>
+    <!-- Reset button -->
+    <rect x="475" y="310" width="25" height="20" rx="3" fill="#cc0000" stroke="#880000" stroke-width="1.5"/>
+    <text x="487" y="324" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold">RST</text>
+    <!-- Power jack -->
+    <circle cx="490" cy="380" r="12" fill="#222" stroke="#444" stroke-width="2"/>
+    <circle cx="490" cy="380" r="5" fill="#666"/>
+    <text x="490" y="400" text-anchor="middle" fill="#888" font-size="6.5">PWR</text>
+  </g>
+  <text x="435" y="112" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="bold">Arduino Uno</text>
+
+  <!-- ══ HC-05 BLUETOOTH (top-left) ══ -->
+  <g filter="url(#sh2)">
+    <rect x="55" y="75" width="160" height="120" rx="8" fill="url(#btGrad)"/>
+    <rect x="62" y="82" width="146" height="107" rx="5" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <!-- BT module chip -->
+    <rect x="70" y="95" width="80" height="55" rx="4" fill="#0d0d1a" stroke="#3730a3" stroke-width="1.5"/>
+    <text x="110" y="118" text-anchor="middle" fill="#818cf8" font-size="8">HC-05</text>
+    <text x="110" y="130" text-anchor="middle" fill="#6366f1" font-size="7">Bluetooth 2.0</text>
+    <text x="110" y="142" text-anchor="middle" fill="#4f46e5" font-size="6">Class 2 · 10m</text>
+    <!-- BT LED indicator -->
+    <circle cx="162" cy="115" r="6" fill="#3b82f6" opacity="0.9"/>
+    <text x="162" y="129" text-anchor="middle" fill="#60a5fa" font-size="5.5">LINK</text>
+    <!-- Bluetooth symbol -->
+    <path d="M178,98 L186,106 L174,114 L186,122 L178,130 L178,98 M178,106 L185,98 M178,122 L185,130" stroke="#818cf8" stroke-width="2" fill="none"/>
+    <!-- Pin header -->
+    <g fill="#c0a000">
+      <rect x="68" y="157" width="8" height="14" rx="1"/><rect x="82" y="157" width="8" height="14" rx="1"/>
+      <rect x="96" y="157" width="8" height="14" rx="1"/><rect x="110" y="157" width="8" height="14" rx="1"/>
+      <rect x="124" y="157" width="8" height="14" rx="1"/><rect x="138" y="157" width="8" height="14" rx="1"/>
+    </g>
+    <text x="72" y="181" fill="#a5b4fc" font-size="5.5" text-anchor="middle">VCC</text>
+    <text x="86" y="181" fill="#a5b4fc" font-size="5.5" text-anchor="middle">GND</text>
+    <text x="100" y="181" fill="#a5b4fc" font-size="5.5" text-anchor="middle">TX</text>
+    <text x="114" y="181" fill="#a5b4fc" font-size="5.5" text-anchor="middle">RX</text>
+    <text x="128" y="181" fill="#a5b4fc" font-size="5.5" text-anchor="middle">KEY</text>
+    <text x="142" y="181" fill="#a5b4fc" font-size="5.5" text-anchor="middle">ST</text>
+  </g>
+  <text x="135" y="70" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">HC-05 Bluetooth</text>
+
+  <!-- ══ L298N MOTOR DRIVER (right) ══ -->
+  <g filter="url(#sh)">
+    <rect x="655" y="100" width="195" height="210" rx="8" fill="url(#l298Grad)"/>
+    <rect x="661" y="106" width="183" height="198" rx="6" fill="none" stroke="#92400e" stroke-width="2"/>
+    <!-- L298N chip (big heatsink) -->
+    <rect x="668" y="115" width="80" height="90" rx="4" fill="#111" stroke="#333" stroke-width="1.5"/>
+    <rect x="675" y="115" width="66" height="40" rx="2" fill="#222" stroke="#444" stroke-width="1"/>
+    <text x="708" y="131" text-anchor="middle" fill="#888" font-size="7.5">L298N</text>
+    <text x="708" y="143" text-anchor="middle" fill="#666" font-size="6.5">Dual H-Bridge</text>
+    <!-- Heatsink fins -->
+    <g fill="#555">
+      <rect x="668" y="155" width="80" height="6" rx="1"/>
+      <rect x="668" y="164" width="80" height="6" rx="1"/>
+      <rect x="668" y="173" width="80" height="6" rx="1"/>
+      <rect x="668" y="182" width="80" height="6" rx="1"/>
+      <rect x="668" y="191" width="80" height="6" rx="1"/>
+    </g>
+    <!-- 5V regulator onboard -->
+    <rect x="760" y="115" width="70" height="55" rx="3" fill="#1a1a1a" stroke="#444" stroke-width="1.5"/>
+    <text x="795" y="135" text-anchor="middle" fill="#aaa" font-size="7">5V Reg</text>
+    <text x="795" y="147" text-anchor="middle" fill="#888" font-size="6.5">78M05</text>
+    <!-- Motor A output terminal -->
+    <rect x="668" y="218" width="80" height="35" rx="3" fill="#222" stroke="#555" stroke-width="1"/>
+    <text x="708" y="232" text-anchor="middle" fill="#aaa" font-size="7">Motor A Out</text>
+    <circle cx="690" cy="245" r="6" fill="#444" stroke="#666" stroke-width="1.5"/>
+    <circle cx="726" cy="245" r="6" fill="#444" stroke="#666" stroke-width="1.5"/>
+    <text x="690" y="248" text-anchor="middle" fill="#ccc" font-size="6.5">+</text>
+    <text x="726" y="248" text-anchor="middle" fill="#ccc" font-size="6.5">-</text>
+    <!-- Motor B output terminal -->
+    <rect x="758" y="218" width="80" height="35" rx="3" fill="#222" stroke="#555" stroke-width="1"/>
+    <text x="798" y="232" text-anchor="middle" fill="#aaa" font-size="7">Motor B Out</text>
+    <circle cx="780" cy="245" r="6" fill="#444" stroke="#666" stroke-width="1.5"/>
+    <circle cx="816" cy="245" r="6" fill="#444" stroke="#666" stroke-width="1.5"/>
+    <text x="780" y="248" text-anchor="middle" fill="#ccc" font-size="6.5">+</text>
+    <text x="816" y="248" text-anchor="middle" fill="#ccc" font-size="6.5">-</text>
+    <!-- Control pins header -->
+    <g fill="#c0a000">
+      <rect x="668" y="268" width="8" height="14" rx="1"/><rect x="682" y="268" width="8" height="14" rx="1"/>
+      <rect x="696" y="268" width="8" height="14" rx="1"/><rect x="710" y="268" width="8" height="14" rx="1"/>
+      <rect x="724" y="268" width="8" height="14" rx="1"/><rect x="738" y="268" width="8" height="14" rx="1"/>
+      <rect x="752" y="268" width="8" height="14" rx="1"/>
+    </g>
+    <text x="672" y="292" fill="#fbbf24" font-size="5.5" text-anchor="middle">ENA</text>
+    <text x="686" y="292" fill="#fbbf24" font-size="5.5" text-anchor="middle">IN1</text>
+    <text x="700" y="292" fill="#fbbf24" font-size="5.5" text-anchor="middle">IN2</text>
+    <text x="714" y="292" fill="#fbbf24" font-size="5.5" text-anchor="middle">IN3</text>
+    <text x="728" y="292" fill="#fbbf24" font-size="5.5" text-anchor="middle">IN4</text>
+    <text x="742" y="292" fill="#fbbf24" font-size="5.5" text-anchor="middle">ENB</text>
+    <text x="756" y="292" fill="#fbbf24" font-size="5.5" text-anchor="middle">VCC</text>
+  </g>
+  <text x="752" y="93" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">L298N Motor Driver</text>
+
+  <!-- ══ DC MOTORS ══ -->
+  <!-- Motor A (left) -->
+  <g filter="url(#sh2)">
+    <rect x="630" y="400" width="95" height="75" rx="30" fill="url(#motorGrad)"/>
+    <rect x="638" y="408" width="79" height="59" rx="25" fill="#444" stroke="#333" stroke-width="1.5"/>
+    <circle cx="677" cy="437" r="18" fill="#333" stroke="#555" stroke-width="2"/>
+    <circle cx="677" cy="437" r="8" fill="#222" stroke="#444" stroke-width="1.5"/>
+    <rect x="724" y="430" width="25" height="14" rx="3" fill="#888" stroke="#666" stroke-width="1"/>
+    <text x="677" y="490" text-anchor="middle" fill="#555" font-size="8.5" font-weight="bold">Motor A</text>
+    <text x="677" y="502" text-anchor="middle" fill="#777" font-size="7">(Left wheels)</text>
+  </g>
+  <!-- Motor B (right) -->
+  <g filter="url(#sh2)">
+    <rect x="755" y="400" width="95" height="75" rx="30" fill="url(#motorGrad)"/>
+    <rect x="763" y="408" width="79" height="59" rx="25" fill="#444" stroke="#333" stroke-width="1.5"/>
+    <circle cx="802" cy="437" r="18" fill="#333" stroke="#555" stroke-width="2"/>
+    <circle cx="802" cy="437" r="8" fill="#222" stroke="#444" stroke-width="1.5"/>
+    <rect x="750" y="430" width="15" height="14" rx="3" fill="#888" stroke="#666" stroke-width="1"/>
+    <text x="802" y="490" text-anchor="middle" fill="#555" font-size="8.5" font-weight="bold">Motor B</text>
+    <text x="802" y="502" text-anchor="middle" fill="#777" font-size="7">(Right wheels)</text>
+  </g>
+
+  <!-- ══ BATTERY ══ -->
+  <g filter="url(#sh2)">
+    <rect x="60" y="380" width="165" height="80" rx="8" fill="url(#battGrad)"/>
+    <rect x="68" y="388" width="149" height="64" rx="5" fill="#0f0f0f" stroke="#333" stroke-width="1.5"/>
+    <text x="142" y="410" text-anchor="middle" fill="#888" font-size="9" font-weight="bold">Li-ion Battery</text>
+    <text x="142" y="425" text-anchor="middle" fill="#666" font-size="8">7.4V (2S) · 2000mAh</text>
+    <!-- Battery terminals -->
+    <rect x="75" y="430" width="30" height="14" rx="3" fill="#ef4444" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="90" y="441" text-anchor="middle" fill="white" font-size="7" font-weight="bold">+</text>
+    <rect x="115" y="430" width="30" height="14" rx="3" fill="#1f2937" stroke="#374151" stroke-width="1.5"/>
+    <text x="130" y="441" text-anchor="middle" fill="white" font-size="7" font-weight="bold">-</text>
+    <!-- Battery cells -->
+    <rect x="158" y="430" width="22" height="14" rx="2" fill="#374151" stroke="#4b5563" stroke-width="1"/>
+    <text x="169" y="441" text-anchor="middle" fill="#888" font-size="6">CELL</text>
+    <rect x="185" y="430" width="22" height="14" rx="2" fill="#374151" stroke="#4b5563" stroke-width="1"/>
+    <text x="196" y="441" text-anchor="middle" fill="#888" font-size="6">CELL</text>
+  </g>
+  <text x="142" y="374" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">Li-ion Battery 7.4V</text>
+
+  <!-- ══ ANDROID PHONE ══ -->
+  <g filter="url(#sh2)">
+    <rect x="65" y="225" width="110" height="130" rx="14" fill="url(#phoneGrad)" stroke="#334155" stroke-width="2"/>
+    <rect x="72" y="235" width="96" height="110" rx="8" fill="#0f172a"/>
+    <rect x="76" y="239" width="88" height="102" rx="5" fill="#020617"/>
+    <!-- App UI on screen -->
+    <rect x="82" y="245" width="76" height="88" rx="4" fill="#0d1117"/>
+    <text x="120" y="260" text-anchor="middle" fill="#22d3ee" font-size="7" font-weight="bold">BT RC Control</text>
+    <!-- D-pad -->
+    <rect x="108" y="272" width="20" height="16" rx="3" fill="#1d4ed8"/>
+    <text x="118" y="283" text-anchor="middle" fill="white" font-size="8">▲</text>
+    <rect x="108" y="300" width="20" height="16" rx="3" fill="#1d4ed8"/>
+    <text x="118" y="311" text-anchor="middle" fill="white" font-size="8">▼</text>
+    <rect x="90" y="286" width="16" height="16" rx="3" fill="#1d4ed8"/>
+    <text x="98" y="297" text-anchor="middle" fill="white" font-size="8">◄</text>
+    <rect x="128" y="286" width="16" height="16" rx="3" fill="#1d4ed8"/>
+    <text x="136" y="297" text-anchor="middle" fill="white" font-size="8">►</text>
+    <!-- STOP button -->
+    <rect x="106" y="320" width="24" height="14" rx="3" fill="#dc2626"/>
+    <text x="118" y="330" text-anchor="middle" fill="white" font-size="7" font-weight="bold">STOP</text>
+    <!-- Home button -->
+    <circle cx="120" cy="350" r="6" fill="#334155" stroke="#475569" stroke-width="1"/>
+  </g>
+  <text x="120" y="218" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">Android App</text>
+
+  <!-- ══ WIRES ══ -->
+  <!-- BT TX→Arduino RX (green) -->
+  <polyline points="100,171 100,200 296,200 296,156 327,156" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+  <!-- BT RX→Arduino TX via voltage divider (orange) -->
+  <polyline points="114,171 114,207 291,207 291,169 327,169" fill="none" stroke="#f97316" stroke-width="2.5"/>
+  <!-- Voltage divider note -->
+  <rect x="230" y="195" width="58" height="26" rx="4" fill="#7c2d12" stroke="#f97316" stroke-width="1"/>
+  <text x="259" y="206" text-anchor="middle" fill="#fed7aa" font-size="6" font-weight="bold">1kΩ+2kΩ</text>
+  <text x="259" y="216" text-anchor="middle" fill="#fdba74" font-size="5.5">VD for RX</text>
+  <!-- BT 5V power -->
+  <polyline points="72,171 72,220 290,220 290,182 327,182" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <!-- BT GND -->
+  <polyline points="86,171 86,215 293,215 293,195 327,195" fill="none" stroke="#374151" stroke-width="2"/>
+
+  <!-- L298N control wires from Arduino (colored) -->
+  <!-- ENA D3 PWM -->
+  <polyline points="560,157 600,157 600,272 672,272" fill="none" stroke="#a855f7" stroke-width="2.5"/>
+  <!-- IN1 D4 -->
+  <polyline points="560,170 608,170 608,272 686,272" fill="none" stroke="#ec4899" stroke-width="2"/>
+  <!-- IN2 D5 -->
+  <polyline points="560,183 612,183 612,272 700,272" fill="none" stroke="#f43f5e" stroke-width="2"/>
+  <!-- IN3 D6 -->
+  <polyline points="560,196 616,196 616,272 714,272" fill="none" stroke="#f97316" stroke-width="2"/>
+  <!-- IN4 D7 -->
+  <polyline points="560,299 620,299 620,278 728,278" fill="none" stroke="#eab308" stroke-width="2"/>
+  <!-- ENB D9 -->
+  <polyline points="560,312 624,312 624,282 742,282" fill="none" stroke="#22c55e" stroke-width="2"/>
+
+  <!-- Motor A wires -->
+  <polyline points="690,245 690,395 677,395 677,400" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+  <polyline points="726,245 726,395 720,395 720,430" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <!-- Motor B wires -->
+  <polyline points="780,245 780,395 802,395 802,400" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+  <polyline points="816,245 816,395 836,395 836,435" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+
+  <!-- Battery wires to L298N VCC -->
+  <polyline points="90,430 90,500 840,500 840,275 756,275" fill="none" stroke="#ef4444" stroke-width="3"/>
+  <polyline points="130,430 130,510 848,510 848,282 760,282" fill="none" stroke="#1f2937" stroke-width="3"/>
+
+  <!-- Bluetooth wireless signal -->
+  <path d="M175,260 Q215,250 235,260" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <path d="M175,272 Q218,258 240,270" fill="none" stroke="#818cf8" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <path d="M175,248 Q213,242 232,250" fill="none" stroke="#818cf8" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="207" y="240" text-anchor="middle" fill="#818cf8" font-size="7.5" font-weight="bold">Bluetooth</text>
+  <text x="207" y="295" text-anchor="middle" fill="#6366f1" font-size="7">2.4GHz</text>
+
+  <!-- Junction dots -->
+  <g fill="#22c55e"><circle cx="327" cy="156" r="3.5"/></g>
+  <g fill="#f97316"><circle cx="327" cy="169" r="3.5"/></g>
+  <g fill="#a855f7"><circle cx="672" cy="272" r="3.5"/></g>
+
+  <!-- ══ LEGEND ══ -->
+  <rect x="55" y="525" width="600" height="75" rx="6" fill="white" fill-opacity="0.9" stroke="#ddd" stroke-width="1"/>
+  <text x="355" y="542" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">Wire Legend</text>
+  <g font-size="7.5" fill="#374151">
+    <line x1="70" y1="555" x2="105" y2="555" stroke="#22c55e" stroke-width="2.5"/><text x="110" y="559">HC-05 TX → Arduino D0 (RX)</text>
+    <line x1="70" y1="568" x2="105" y2="568" stroke="#f97316" stroke-width="2.5"/><text x="110" y="572">HC-05 RX ← Arduino D1 (via 1kΩ+2kΩ divider)</text>
+    <line x1="70" y1="581" x2="105" y2="581" stroke="#a855f7" stroke-width="2.5"/><text x="110" y="585">D3/D9 PWM → L298N ENA/ENB (speed)</text>
+    <line x1="340" y1="555" x2="375" y2="555" stroke="#ec4899" stroke-width="2.5"/><text x="380" y="559">D4/D5/D6/D7 → IN1/IN2/IN3/IN4 (direction)</text>
+    <line x1="340" y1="568" x2="375" y2="568" stroke="#ef4444" stroke-width="3"/><text x="380" y="572">Battery 7.4V + → L298N VCC (motor power)</text>
+    <line x1="340" y1="581" x2="375" y2="581" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5,3"/><text x="380" y="585">Bluetooth 2.4GHz wireless (Android app → HC-05)</text>
+  </g>
+</svg>
